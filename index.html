@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><title>AURA Intelligence — Prototype</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131c31;--panel2:#1a2740;--line:#263653;--text:#eef4ff;--muted:#9aabc5;--cyan:#6ee7f9;--green:#73e0ad;--amber:#f7c66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#20345b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-size:12px;letter-spacing:.2em;color:var(--cyan);font-weight:800}.tag,.pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);font-size:11px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.1;margin:7px 0}h2{font-size:18px;margin:0 0 12px}p{color:var(--muted);margin:5px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.metric small,.muted{color:var(--muted)}.metric strong{display:block;font-size:28px;margin:5px 0}.unit{font-size:12px;color:var(--muted)}.section{margin-top:20px}.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.pill{display:inline-block;background:#19394a;color:var(--cyan);border:0;font-weight:700}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--cyan);color:#08202a;font-weight:800;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+input,select,textarea{width:100%;background:#0d1628;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;margin:5px 0 12px}
+input[type=range]{padding:0;accent-color:var(--cyan)}label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.agent{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.agent:last-child{border:0}.status{color:var(--green);font-size:12px}.bar{height:8px;background:#263653;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4fd1c5,#60a5fa);border-radius:9px}
+.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#2b2519;border-radius:8px;color:#f8dfaa;font-size:13px}.nav{display:flex;gap:8px;overflow:auto;margin:18px 0}.nav button{white-space:nowrap}.nav button.active{background:var(--cyan);color:#08202a}.tab{display:none}.tab.active{display:block}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.chart{width:100%;height:160px}.empty{color:var(--muted);font-size:13px;padding:12px 0}footer{margin-top:22px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}@media(max-width:460px){.wrap{padding:18px 12px}.grid{gap:8px}.card{padding:12px}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">AURA / PERSONAL HEALTH INTELLIGENCE</div><h1>Ton énergie, en perspective.</h1><p>Prototype local · tes entrées restent dans ce navigateur</p></div><span class="tag">V1 · 0 €</span></header>
+<div class="notice">Prototype de bien-être, pas un dispositif médical. Les données affichées au départ sont des exemples fictifs. Aucune connexion Apple Santé n'est active.</div>
+<nav class="nav">
+<button class="active" data-tab="home">Vue d'ensemble</button><button class="secondary" data-tab="journal">Journal</button><button class="secondary" data-tab="trends">Tendances</button><button class="secondary" data-tab="agents">Agents IA</button><button class="secondary" data-tab="settings">Données</button>
+</nav>
+<section id="home" class="tab active">
+<div class="grid">
+<div class="card metric"><small>Énergie ressentie</small><strong id="energyKpi">—</strong><span class="pill">Auto-évaluation /10</span></div>
+<div class="card metric"><small>Sommeil déclaré</small><strong id="sleepKpi">—</strong><span class="unit">Heures par nuit</span></div>
+<div class="card metric"><small>Stress ressenti</small><strong id="stressKpi">—</strong><span class="unit">Auto-évaluation /10</span></div>
+<div class="card metric"><small>Entrées enregistrées</small><strong id="countKpi">0</strong><span class="unit">Dans ce navigateur</span></div>
+</div>
+<div class="section cols">
+<div class="card"><h2>Dernières observations</h2><div id="recentRows" class="empty">Aucune entrée. Commence par ton premier check-in.</div></div>
+<div class="card"><h2>Conseil AURA</h2><p id="insight">Tes premières données permettront de dégager des tendances. Un seul jour ne suffit pas pour conclure.</p><div class="bar" style="margin-top:14px"><i id="progressBar" style="width:0%"></i></div><p id="progressText" class="muted">0 / 7 jours renseignés cette semaine</p></div>
+</div></section>
+<section id="journal" class="tab">
+<div class="card"><h2>Check-in quotidien</h2><p>Environ une minute. Renseigne ton ressenti, sans chercher à obtenir un score parfait.</p>
+<form id="journalForm"><div class="formgrid">
+<div><label for="date">Date</label><input id="date" type="date" required></div>
+<div><label for="sleep">Sommeil (heures)</label><input id="sleep" type="number" min="0" max="24" step=".25" placeholder="Ex. 7.5" required></div>
+<div><label for="energy">Énergie /10</label><input id="energy" type="range" min="1" max="10" value="6"><output id="energyOut">6/10</output></div>
+<div><label for="stress">Stress /10</label><input id="stress" type="range" min="1" max="10" value="4"><output id="stressOut">4/10</output></div>
+<div><label for="mental">Fatigue mentale /10</label><input id="mental" type="range" min="1" max="10" value="4"><output id="mentalOut">4/10</output></div>
+<div><label for="physical">Fatigue physique /10</label><input id="physical" type="range" min="1" max="10" value="4"><output id="physicalOut">4/10</output></div>
+<div><label for="activity">Activité (minutes)</label><input id="activity" type="number" min="0" max="1440" placeholder="Ex. 30"></div>
+<div><label for="water">Hydratation (verres)</label><input id="water" type="number" min="0" max="30" placeholder="Ex. 6"></div>
+<div><label for="caffeine">Café / boissons caféinées</label><input id="caffeine" type="number" min="0" max="30" placeholder="Nombre"></div>
+<div><label for="mood">Humeur /10</label><input id="mood" type="range" min="1" max="10" value="6"><output id="moodOut">6/10</output></div>
+</div><label for="notes">Notes facultatives</label><textarea id="notes" rows="3" placeholder="Événement marquant, entraînement, journée chargée…"></textarea><button type="submit">Enregistrer mon check-in</button></form></div>
+</section>
+<section id="trends" class="tab"><div class="card"><h2>Évolution de tes ressentis</h2><p>Graphique des 14 dernières entrées enregistrées.</p><canvas id="trendChart" class="chart" width="900" height="250"></canvas><div class="notice">Les associations calculées sur peu de données sont fragiles. AURA attendra un historique suffisant avant de signaler une tendance.</div></div><div class="section card"><h2>Historique</h2><div id="history">Aucune donnée pour le moment.</div></div></section>
+<section id="agents" class="tab"><div class="card"><h2>Centre des agents</h2><p>V1 : agents simulés par des règles locales explicables. Les appels à des modèles IA autonomes ne sont pas activés afin de conserver le budget à 0 €.</p>
+<div class="agent"><div><b>Sleep Intelligence</b><div class="muted">Régularité et durée déclarée</div></div><span class="status">Règles locales</span></div>
+<div class="agent"><div><b>Recovery Intelligence</b><div class="muted">Activité et fatigue ressentie</div></div><span class="status">Règles locales</span></div>
+<div class="agent"><div><b>Energy Intelligence</b><div class="muted">Énergie, stress et fatigue</div></div><span class="status">Règles locales</span></div>
+<div class="agent"><div><b>Health Intelligence</b><div class="muted">Organisation des observations, sans diagnostic</div></div><span class="status">Structure prête</span></div>
+<div class="agent"><div><b>Lifestyle Intelligence</b><div class="muted">Habitudes déclarées</div></div><span class="status">Structure prête</span></div>
+<div class="agent"><div><b>Safety Intelligence</b><div class="muted">Limites, qualité et prudence</div></div><span class="status">Règles locales</span></div>
+<h2 style="margin-top:18px">Synthèse locale</h2><p id="agentInsight">Ajoute quelques check-ins pour obtenir une synthèse prudente.</p></div></section>
+<section id="settings" class="tab"><div class="card"><h2>Confidentialité et données</h2><p>Les données sont stockées dans le stockage local de ce navigateur (localStorage). Elles ne sont envoyées à aucun serveur par ce prototype.</p><p><b>Important :</b> effacer les données du site ou changer de navigateur peut supprimer l'historique. Exporte régulièrement une sauvegarde.</p><button id="exportBtn">Exporter mes données (JSON)</button> <button class="secondary" id="csvBtn">Exporter CSV</button> <button class="secondary" id="clearBtn">Effacer les données</button><hr style="border-color:var(--line);margin:18px 0"><h2>Limites de la V1</h2><p>Pas de lecture directe d'Apple Santé depuis une simple page web iOS. Pas de mesure de HRV ou de fréquence cardiaque par le seul iPhone. Pas de diagnostic ni de recommandation thérapeutique.</p></div></section>
+<footer>AURA V1 — prototype de démonstration. Ne remplace pas un avis médical. En cas de symptôme préoccupant, demande un avis à un professionnel de santé.</footer>
+</main>
+<script>
+const KEY='aura_v1_entries';
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+$('date').value=today();
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(rows){localStorage.setItem(KEY,JSON.stringify(rows))}
+['energy','stress','mental','physical','mood'].forEach(id=>$(id).addEventListener('input',()=>$(id+'Out').textContent=$(id).value+'/10'));
+document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>{b.classList.remove('active');b.classList.add('secondary')});btn.classList.add('active');btn.classList.remove('secondary');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));$(btn.dataset.tab).classList.add('active');if(btn.dataset.tab==='trends')drawChart()}));
+$('journalForm').addEventListener('submit',e=>{e.preventDefault();const row={date:$('date').value,sleep:+$('sleep').value,energy:+$('energy').value,stress:+$('stress').value,mental:+$('mental').value,physical:+$('physical').value,activity:+$('activity').value||0,water:+$('water').value||0,caffeine:+$('caffeine').value||0,mood:+$('mood').value,notes:$('notes').value.trim()};let rows=load().filter(x=>x.date!==row.date);rows.push(row);rows.sort((a,b)=>a.date.localeCompare(b.date));save(rows);render();$('journalForm').reset();$('date').value=today();['energy','stress','mental','physical','mood'].forEach(id=>$(id+'Out').textContent=$(id).value+'/10');alert('Check-in enregistré sur cet appareil.');});
+function avg(rows,key){return rows.length?(rows.reduce((s,r)=>s+(+r[key]||0),0)/rows.length).toFixed(1):'—'}
+function render(){const rows=load(),last=rows[rows.length-1];$('countKpi').textContent=rows.length;$('energyKpi').innerHTML=last?last.energy+'<span class="unit"> /10</span>':'—';$('sleepKpi').textContent=last?last.sleep+' h':'—';$('stressKpi').innerHTML=last?last.stress+'<span class="unit"> /10</span>':'—';
+$('recentRows').innerHTML=rows.length?'<table><tr><th>Date</th><th>Énergie</th><th>Sommeil</th><th>Stress</th></tr>'+rows.slice(-5).reverse().map(r=>`<tr><td>${r.date}</td><td>${r.energy}/10</td><td>${r.sleep} h</td><td>${r.stress}/10</td></tr>`).join('')+'</table>':'<div class="empty">Aucune entrée. Commence par ton premier check-in.</div>';
+const week=rows.filter(r=>(Date.now()-new Date(r.date+'T12:00:00').getTime())<7*86400000);$('progressBar').style.width=Math.min(100,week.length/7*100)+'%';$('progressText').textContent=week.length+' entrée(s) sur les 7 derniers jours';
+$('insight').textContent=last?localInsight(rows):'Tes premières données permettront de dégager des tendances. Un seul jour ne suffit pas pour conclure.';
+$('agentInsight').textContent=rows.length>=7?`Sur ${rows.length} jours enregistrés : énergie moyenne ${avg(rows,'energy')}/10, stress moyen ${avg(rows,'stress')}/10 et sommeil déclaré moyen ${avg(rows,'sleep')} h. Ce résumé décrit tes saisies, sans établir de cause.`:'Il faut idéalement au moins 7 jours de saisies avant une première synthèse descriptive.';
+$('history').innerHTML=rows.length?'<table><tr><th>Date</th><th>Sommeil</th><th>Énergie</th><th>Stress</th><th>Fatigue mentale</th></tr>'+rows.slice().reverse().map(r=>`<tr><td>${r.date}</td><td>${r.sleep} h</td><td>${r.energy}</td><td>${r.stress}</td><td>${r.mental}</td></tr>`).join('')+'</table>':'Aucune donnée pour le moment.';drawChart()}
+function localInsight(rows){const r=rows[rows.length-1];if(rows.length<3)return'Continue tes check-ins : AURA attend plusieurs observations avant de commenter une évolution.';const recent=rows.slice(-7);return`Dernière saisie : énergie ${r.energy}/10, stress ${r.stress}/10, sommeil ${r.sleep} h. Sur les ${recent.length} dernières entrées, tes moyennes sont ${avg(recent,'energy')}/10 en énergie et ${avg(recent,'stress')}/10 en stress. Observe les tendances sans tirer de conclusion médicale.`}
+function drawChart(){const c=$('trendChart');if(!c)return;const ctx=c.getContext('2d'),rows=load().slice(-14);ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#263653';ctx.lineWidth=1;for(let i=0;i<=10;i++){let y=220-i*19;ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(880,y);ctx.stroke();ctx.fillStyle='#9aabc5';ctx.font='12px sans-serif';ctx.fillText(i,12,y+4)}if(!rows.length){ctx.fillStyle='#9aabc5';ctx.fillText('Tes données apparaîtront ici après tes check-ins.',50,120);return}function line(key,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();rows.forEach((r,i)=>{let x=50+i*(810/Math.max(1,rows.length-1)),y=220-r[key]*19;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}line('energy','#6ee7f9');line('stress','#f7c66a');ctx.fillStyle='#6ee7f9';ctx.fillText('Énergie',690,18);ctx.fillStyle='#f7c66a';ctx.fillText('Stress',770,18)}
+$('exportBtn').onclick=()=>download('aura-backup.json',JSON.stringify({exportedAt:new Date().toISOString(),entries:load()},null,2),'application/json');
+$('csvBtn').onclick=()=>{const rows=load(),keys=['date','sleep','energy','stress','mental','physical','activity','water','caffeine','mood','notes'];const csv=[keys.join(';'),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replaceAll('"','""')+'"').join(';'))].join('\n');download('aura-data.csv',csv,'text/csv')};
+$('clearBtn').onclick=()=>{if(confirm('Effacer définitivement les données locales de ce navigateur ?')){localStorage.removeItem(KEY);render()}};
+function download(name,data,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+render();
+</script></body></html>
